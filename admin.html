@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Staff Portal — GG's Music Emporium</title>
+    <link rel="icon" type="image/png" href="images/gg_logo.png">
+    <link rel="stylesheet" href="admin-styles.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/phosphor-icons@1.4.2/src/css/phosphor.min.css">
+</head>
+<body>
+
+<!-- ═══════ LOGIN SCREEN ═══════ -->
+<div class="login-screen" id="loginScreen">
+    <div class="login-card">
+        <img src="images/gg_logo.png" alt="GG's" class="login-logo">
+        <h1>Staff Portal</h1>
+        <p class="login-sub">Employee access only — inventory management</p>
+        <div class="login-error" id="loginError"></div>
+        <form onsubmit="event.preventDefault(); handleLogin();">
+            <input type="email" id="loginEmail" placeholder="Staff Email" required autocomplete="email">
+            <input type="password" id="loginPassword" placeholder="Password" required autocomplete="current-password">
+            <button type="submit" class="login-btn" id="loginBtn">Sign In</button>
+        </form>
+        <p style="margin-top:24px;font-size:0.75rem;color:var(--text-muted)">
+            <a href="index.html" style="color:var(--accent-blue);text-decoration:none">← Back to Store</a>
+        </p>
+    </div>
+</div>
+
+<!-- ═══════ DASHBOARD ═══════ -->
+<div class="dashboard" id="dashboard">
+    <!-- Header -->
+    <header class="dash-header">
+        <a href="admin.html" class="dash-logo">
+            <img src="images/gg_logo.png" alt="GG's">
+            <span>GG's Music Emporium</span>
+            <span class="portal-tag">Staff Portal</span>
+        </a>
+        <div class="dash-header-actions">
+            <a href="index.html" class="btn-storefront"><i class="ph-bold ph-storefront"></i> <span>Storefront</span></a>
+            <div class="dash-user-badge" id="userBadge">👤 Staff</div>
+            <button class="btn-signout" onclick="signOut()">Sign Out</button>
+        </div>
+    </header>
+
+    <div class="dash-body">
+        <!-- Stats -->
+        <div class="stats-row" id="statsRow">
+            <div class="stat-card"><div class="stat-icon">📦</div><div class="stat-label">Total Products</div><div class="stat-value" id="statProducts">—</div></div>
+            <div class="stat-card"><div class="stat-icon">🛒</div><div class="stat-label">Total Orders</div><div class="stat-value" id="statOrders">—</div></div>
+            <div class="stat-card"><div class="stat-icon">💰</div><div class="stat-label">Total Revenue</div><div class="stat-value" id="statRevenue">—</div></div>
+            <div class="stat-card"><div class="stat-icon">⚠️</div><div class="stat-label">Low Stock Alerts</div><div class="stat-value" id="statLowStock">—</div></div>
+        </div>
+
+        <!-- Toolbar -->
+        <div class="toolbar">
+            <div class="toolbar-search-wrap">
+                <i class="ph-bold ph-magnifying-glass search-icon"></i>
+                <input type="text" class="toolbar-search" id="searchInput" placeholder="Search products by name or brand..." oninput="filterTable()">
+            </div>
+            <select id="categoryFilter" onchange="filterTable()">
+                <option value="">All Categories</option>
+                <option>Guitars</option><option>Bass</option><option>Drums</option>
+                <option>Keyboards</option><option>Pro Audio</option><option>DJ Equipment</option>
+                <option>Lighting</option><option>Accessories</option>
+            </select>
+            <button class="btn-add-product" onclick="openAddModal()"><i class="ph-bold ph-plus"></i> Add Product</button>
+        </div>
+
+        <!-- Inventory Table -->
+        <div class="table-wrap">
+            <table class="inv-table">
+                <thead>
+                    <tr>
+                        <th style="width:60px">Image</th><th>Product</th><th>Category</th>
+                        <th>Price</th><th>Sale Price</th><th>Stock</th><th>Location</th><th style="width:90px">Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="productTableBody">
+                    <tr><td colspan="8"><div class="empty-state"><span class="empty-icon">📦</span>Loading inventory...</div></td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- ═══════ ADD / EDIT MODAL ═══════ -->
+<div class="modal-overlay" id="productModalOverlay" onclick="closeProductModal(event)">
+    <div class="admin-modal" onclick="event.stopPropagation()">
+        <h2 id="productModalTitle">Add Product</h2>
+        <p class="modal-sub" id="productModalSub">Add a new item to the inventory</p>
+        <form id="productForm" onsubmit="event.preventDefault(); saveProduct();">
+            <input type="hidden" id="editProductId">
+            <div class="form-row">
+                <div class="form-group"><label>Product Name *</label><input type="text" id="fName" required></div>
+                <div class="form-group"><label>Brand *</label><input type="text" id="fBrand" required></div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Category *</label>
+                    <select id="fCategory" required>
+                        <option value="">Select…</option>
+                        <option>Guitars</option><option>Bass</option><option>Drums</option>
+                        <option>Keyboards</option><option>Pro Audio</option><option>DJ Equipment</option>
+                        <option>Lighting</option><option>Accessories</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Badge</label>
+                    <select id="fBadge">
+                        <option value="">None</option>
+                        <option value="new">New!</option><option value="sale">Sale</option>
+                        <option value="hot">🔥 Hot</option><option value="pick">Staff Pick</option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group"><label>Price ($) *</label><input type="number" id="fPrice" step="0.01" min="0" required></div>
+                <div class="form-group"><label>Original Price ($)</label><input type="number" id="fOriginalPrice" step="0.01" min="0" placeholder="Leave blank if no sale"></div>
+            </div>
+            <div class="form-row">
+                <div class="form-group"><label>Stock Quantity *</label><input type="number" id="fStock" min="0" required></div>
+                <div class="form-group"><label>Rating (0-5)</label><input type="number" id="fRating" step="0.1" min="0" max="5" value="0"></div>
+            </div>
+            <div class="form-group"><label>Description</label><textarea id="fDesc" placeholder="Product description…"></textarea></div>
+            <div class="form-group">
+                <label>Store Location</label>
+                <input type="text" id="fLocation" placeholder="e.g. Aisle 3, Shelf B — Guitar Wall">
+            </div>
+            <div class="form-group">
+                <label>Product Image</label>
+                <div class="img-picker" id="imgPicker"></div>
+                <input type="hidden" id="fImg">
+            </div>
+            <div class="modal-actions">
+                <button type="button" class="btn-cancel" onclick="closeProductModal()">Cancel</button>
+                <button type="submit" class="btn-save" id="saveBtn">Add Product</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- ═══════ DELETE CONFIRM MODAL ═══════ -->
+<div class="modal-overlay" id="deleteModalOverlay" onclick="closeDeleteModal(event)">
+    <div class="admin-modal" style="max-width:400px" onclick="event.stopPropagation()">
+        <div class="confirm-content">
+            <div class="confirm-icon">🗑️</div>
+            <p>Are you sure you want to delete</p>
+            <p class="confirm-name" id="deleteProductName"></p>
+            <p style="margin-top:8px;font-size:0.75rem;color:var(--text-muted)">This action cannot be undone.</p>
+        </div>
+        <div class="modal-actions">
+            <button class="btn-cancel" onclick="closeDeleteModal()">Cancel</button>
+            <button class="btn-delete-confirm" id="confirmDeleteBtn">Delete Product</button>
+        </div>
+    </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<script src="admin.js"></script>
+</body>
+</html>

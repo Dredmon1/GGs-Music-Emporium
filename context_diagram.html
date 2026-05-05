@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GG's Music Emporium — Context Diagram</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap');
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0a0a14;
+            color: #e0e0f0;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* ── Header ─────────────────────────────────── */
+        .header {
+            background: linear-gradient(135deg, #0d0d1a 0%, #1a1035 100%);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+            padding: 20px 40px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+        .header-icon {
+            width: 42px; height: 42px;
+            background: linear-gradient(135deg, #d4af37, #b8860b);
+            border-radius: 10px;
+            display: flex; align-items: center; justify-content: center;
+            font-weight: 900; font-size: 18px; color: #0a0a14;
+        }
+        .header h1 {
+            font-size: 1.3rem; font-weight: 800;
+            background: linear-gradient(90deg, #fff, #d4af37);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+        .header span { color: #8888aa; font-size: 0.85rem; margin-left: 4px; }
+
+        /* ── Nav Tabs ───────────────────────────────── */
+        .tabs {
+            display: flex; gap: 4px; padding: 0 40px;
+            background: rgba(13, 13, 26, 0.8);
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+        .tab {
+            padding: 12px 20px;
+            font-size: 0.8rem; font-weight: 600;
+            color: #8888aa;
+            cursor: pointer;
+            border-bottom: 2px solid transparent;
+            transition: all 0.2s;
+        }
+        .tab:hover { color: #c0c0d0; }
+        .tab.active {
+            color: #d4af37;
+            border-bottom-color: #d4af37;
+        }
+
+        /* ── Content Area ───────────────────────────── */
+        .content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px;
+        }
+
+        .badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #d4af37, #b8860b);
+            color: #0a0a14;
+            font-size: 0.65rem;
+            font-weight: 800;
+            padding: 4px 14px;
+            border-radius: 20px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        .content h2 {
+            font-size: 2rem;
+            font-weight: 900;
+            margin-bottom: 6px;
+        }
+        .content .subtitle {
+            color: #8888aa;
+            font-size: 0.9rem;
+            margin-bottom: 40px;
+        }
+
+        /* ── Diagram Container ──────────────────────── */
+        .diagram-container {
+            background: linear-gradient(135deg, rgba(20, 18, 35, 0.9), rgba(10, 10, 20, 0.95));
+            border: 1px solid rgba(212, 175, 55, 0.12);
+            border-radius: 16px;
+            padding: 50px;
+            position: relative;
+            overflow: visible;
+        }
+
+        /* ── SVG Diagram ────────────────────────────── */
+        .diagram-svg {
+            width: 100%;
+            height: auto;
+            min-height: 700px;
+        }
+
+        /* ── Data Stores & External Entities Tables ── */
+        .tables-section {
+            margin-top: 50px;
+        }
+        .tables-section h3 {
+            font-size: 1.2rem; font-weight: 800;
+            margin-bottom: 16px;
+            color: #d4af37;
+        }
+        .ref-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 40px;
+            font-size: 0.85rem;
+        }
+        .ref-table th {
+            background: rgba(212, 175, 55, 0.1);
+            color: #d4af37;
+            padding: 10px 16px;
+            text-align: left;
+            font-weight: 700;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+        }
+        .ref-table td {
+            padding: 10px 16px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+            color: #c0c0d0;
+        }
+        .ref-table tr:hover td {
+            background: rgba(212, 175, 55, 0.03);
+        }
+
+        /* ── Print Button ───────────────────────────── */
+        .print-btn {
+            position: fixed; bottom: 24px; right: 24px;
+            background: linear-gradient(135deg, #d4af37, #b8860b);
+            color: #0a0a14;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 12px;
+            font-weight: 800;
+            font-size: 0.85rem;
+            cursor: pointer;
+            box-shadow: 0 4px 20px rgba(212, 175, 55, 0.3);
+            transition: transform 0.2s;
+            z-index: 100;
+        }
+        .print-btn:hover { transform: scale(1.05); }
+
+        @media print {
+            .print-btn { display: none; }
+            body { background: #fff; color: #111; }
+            .header { background: #f5f5f5; }
+            .diagram-container { border-color: #ccc; background: #fafafa; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ═══ HEADER ═══ -->
+<div class="header">
+    <div class="header-icon">GG</div>
+    <h1>System Diagrams</h1>
+    <span>GG's Music Emporium</span>
+</div>
+
+<!-- ═══ TABS ═══ -->
+<div class="tabs">
+    <div class="tab active">Context</div>
+    <div class="tab">Data Stores</div>
+    <div class="tab">External Entities</div>
+</div>
+
+<!-- ═══ CONTENT ═══ -->
+<div class="content">
+    <div class="badge">● DIAGRAM 1</div>
+    <h2>Context Diagram</h2>
+    <p class="subtitle">Shows GG's Music Emporium as a single process with all external entities and their data flows.</p>
+
+    <!-- ═══ DIAGRAM ═══ -->
+    <div class="diagram-container">
+        <svg class="diagram-svg" viewBox="0 0 1100 780" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <marker id="arrowRight" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+                    <polygon points="0 0, 8 3, 0 6" fill="#6670a8"/>
+                </marker>
+                <marker id="arrowLeft" markerWidth="8" markerHeight="6" refX="0" refY="3" orient="auto">
+                    <polygon points="8 0, 0 3, 8 6" fill="#6670a8"/>
+                </marker>
+                <linearGradient id="centerGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#1a1535"/>
+                    <stop offset="100%" stop-color="#0f0f22"/>
+                </linearGradient>
+                <linearGradient id="entityGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#1a1a35"/>
+                    <stop offset="100%" stop-color="#12122a"/>
+                </linearGradient>
+                <filter id="glow">
+                    <feGaussianBlur stdDeviation="3" result="blur"/>
+                    <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+                </filter>
+            </defs>
+
+            <!-- ═══ CENTER SYSTEM ═══ -->
+            <rect x="400" y="330" width="300" height="68" rx="12" fill="url(#centerGrad)" stroke="#d4af37" stroke-width="1.5" filter="url(#glow)"/>
+            <circle cx="425" cy="364" r="12" fill="#d4af37"/>
+            <text x="428" y="368" text-anchor="middle" fill="#0a0a14" font-size="11" font-weight="900">🎵</text>
+            <text x="560" y="360" text-anchor="middle" fill="#e8e8ff" font-size="13" font-weight="800">GG's Music Emporium</text>
+            <text x="560" y="378" text-anchor="middle" fill="#8888aa" font-size="10" font-weight="600">E-Commerce Platform</text>
+
+            <!-- ═══ EXTERNAL ENTITIES ═══ -->
+
+            <!-- 1. Customer (top-left) -->
+            <rect x="40" y="60" width="170" height="50" rx="8" fill="url(#entityGrad)" stroke="#4455aa" stroke-width="1"/>
+            <text x="60" y="83" fill="#8888dd" font-size="12">👤</text>
+            <text x="78" y="84" fill="#c0c0e0" font-size="12" font-weight="700">Customer</text>
+            <text x="78" y="98" fill="#6666aa" font-size="9">(Registered User)</text>
+            <!-- Arrow: Customer → System -->
+            <line x1="210" y1="90" x2="430" y2="330" stroke="#4455aa" stroke-width="1" marker-end="url(#arrowRight)"/>
+            <text x="270" y="185" fill="#9999cc" font-size="9" font-weight="600">Login Credentials,</text>
+            <text x="270" y="196" fill="#9999cc" font-size="9" font-weight="600">Registration Data,</text>
+            <text x="270" y="207" fill="#9999cc" font-size="9" font-weight="600">Search Queries</text>
+            <!-- Arrow: System → Customer -->
+            <line x1="400" y1="340" x2="190" y2="110" stroke="#4455aa" stroke-width="1" marker-end="url(#arrowRight)"/>
+            <text x="240" y="242" fill="#9999cc" font-size="9" font-weight="600">JWT Token, Product Catalog,</text>
+            <text x="240" y="253" fill="#9999cc" font-size="9" font-weight="600">Order Confirmation,</text>
+            <text x="240" y="264" fill="#9999cc" font-size="9" font-weight="600">Account Profile</text>
+
+            <!-- 2. Guest Shopper (top-right) -->
+            <rect x="850" y="60" width="170" height="50" rx="8" fill="url(#entityGrad)" stroke="#4455aa" stroke-width="1"/>
+            <text x="870" y="83" fill="#8888dd" font-size="12">🛒</text>
+            <text x="890" y="84" fill="#c0c0e0" font-size="12" font-weight="700">Guest Shopper</text>
+            <text x="890" y="98" fill="#6666aa" font-size="9">(Unauthenticated)</text>
+            <!-- Arrows -->
+            <line x1="850" y1="100" x2="680" y2="330" stroke="#4455aa" stroke-width="1" marker-end="url(#arrowRight)"/>
+            <text x="750" y="180" fill="#9999cc" font-size="9" font-weight="600">Browse Products,</text>
+            <text x="750" y="191" fill="#9999cc" font-size="9" font-weight="600">Add to Cart (localStorage)</text>
+            <line x1="700" y1="335" x2="870" y2="110" stroke="#4455aa" stroke-width="1" marker-end="url(#arrowRight)"/>
+            <text x="770" y="225" fill="#9999cc" font-size="9" font-weight="600">Product Pages,</text>
+            <text x="770" y="236" fill="#9999cc" font-size="9" font-weight="600">Deal Listings,</text>
+            <text x="770" y="247" fill="#9999cc" font-size="9" font-weight="600">Category Catalog</text>
+
+            <!-- 3. Square Payment Gateway (right) -->
+            <rect x="860" y="280" width="195" height="50" rx="8" fill="url(#entityGrad)" stroke="#4455aa" stroke-width="1"/>
+            <text x="880" y="303" fill="#8888dd" font-size="12">💳</text>
+            <text x="900" y="304" fill="#c0c0e0" font-size="12" font-weight="700">Square Payment</text>
+            <text x="900" y="318" fill="#6666aa" font-size="9">Gateway (Sandbox)</text>
+            <!-- Arrows -->
+            <line x1="700" y1="355" x2="860" y2="310" stroke="#4455aa" stroke-width="1" marker-end="url(#arrowRight)"/>
+            <text x="740" y="320" fill="#9999cc" font-size="9" font-weight="600">Payment Auth Request</text>
+            <line x1="860" y1="320" x2="700" y2="370" stroke="#4455aa" stroke-width="1" marker-end="url(#arrowRight)"/>
+            <text x="740" y="355" fill="#9999cc" font-size="9" font-weight="600">Payment Approval</text>
+            <text x="740" y="366" fill="#9999cc" font-size="9" font-weight="600">or Decline</text>
+
+            <!-- 4. Square Web SDK (right-lower) -->
+            <rect x="870" y="420" width="190" height="50" rx="8" fill="url(#entityGrad)" stroke="#4455aa" stroke-width="1"/>
+            <text x="890" y="443" fill="#8888dd" font-size="12">🔒</text>
+            <text x="910" y="444" fill="#c0c0e0" font-size="12" font-weight="700">Square Web</text>
+            <text x="910" y="458" fill="#6666aa" font-size="9">Payments SDK</text>
+            <!-- Arrows -->
+            <line x1="870" y1="440" x2="700" y2="385" stroke="#4455aa" stroke-width="1" marker-end="url(#arrowRight)"/>
+            <text x="750" y="415" fill="#9999cc" font-size="9" font-weight="600">Card Tokenization</text>
+            <line x1="700" y1="390" x2="870" y2="450" stroke="#4455aa" stroke-width="1" marker-end="url(#arrowRight)"/>
+            <text x="750" y="435" fill="#9999cc" font-size="9" font-weight="600">Card Form UI,</text>
+            <text x="750" y="446" fill="#9999cc" font-size="9" font-weight="600">Payment Nonce</text>
+
+            <!-- 5. Phosphor Icons CDN (bottom-right) -->
+            <rect x="830" y="560" width="195" height="50" rx="8" fill="url(#entityGrad)" stroke="#4455aa" stroke-width="1"/>
+            <text x="850" y="583" fill="#8888dd" font-size="12">📦</text>
+            <text x="870" y="584" fill="#c0c0e0" font-size="12" font-weight="700">Phosphor Icons</text>
+            <text x="870" y="598" fill="#6666aa" font-size="9">CDN (jsdelivr)</text>
+            <!-- Arrow: CDN → System -->
+            <line x1="830" y1="580" x2="660" y2="398" stroke="#4455aa" stroke-width="1" marker-end="url(#arrowRight)"/>
+            <text x="720" y="505" fill="#9999cc" font-size="9" font-weight="600">Icon Assets</text>
+            <text x="720" y="516" fill="#9999cc" font-size="9" font-weight="600">(CSS/Fonts)</text>
+
+            <!-- 6. JSON File Store (bottom-center) -->
+            <rect x="430" y="560" width="195" height="50" rx="8" fill="url(#entityGrad)" stroke="#4455aa" stroke-width="1"/>
+            <text x="450" y="583" fill="#8888dd" font-size="12">🗄️</text>
+            <text x="470" y="584" fill="#c0c0e0" font-size="12" font-weight="700">JSON Data Store</text>
+            <text x="470" y="598" fill="#6666aa" font-size="9">(data.json — File System)</text>
+            <!-- Arrows -->
+            <line x1="530" y1="560" x2="540" y2="398" stroke="#4455aa" stroke-width="1" marker-end="url(#arrowRight)"/>
+            <text x="470" y="470" fill="#9999cc" font-size="9" font-weight="600">Users, Carts,</text>
+            <text x="470" y="481" fill="#9999cc" font-size="9" font-weight="600">Orders (Read)</text>
+            <line x1="560" y1="398" x2="550" y2="560" stroke="#4455aa" stroke-width="1" marker-end="url(#arrowRight)"/>
+            <text x="565" y="470" fill="#9999cc" font-size="9" font-weight="600">Updated Users,</text>
+            <text x="565" y="481" fill="#9999cc" font-size="9" font-weight="600">Carts, Orders</text>
+            <text x="565" y="492" fill="#9999cc" font-size="9" font-weight="600">(Write)</text>
+
+            <!-- 7. Web Browser / localStorage (bottom-left) -->
+            <rect x="80" y="560" width="195" height="50" rx="8" fill="url(#entityGrad)" stroke="#4455aa" stroke-width="1"/>
+            <text x="100" y="583" fill="#8888dd" font-size="12">🌐</text>
+            <text x="120" y="584" fill="#c0c0e0" font-size="12" font-weight="700">Web Browser</text>
+            <text x="120" y="598" fill="#6666aa" font-size="9">(localStorage)</text>
+            <!-- Arrows -->
+            <line x1="230" y1="560" x2="450" y2="398" stroke="#4455aa" stroke-width="1" marker-end="url(#arrowRight)"/>
+            <text x="260" y="480" fill="#9999cc" font-size="9" font-weight="600">Cart State, Auth Token,</text>
+            <text x="260" y="491" fill="#9999cc" font-size="9" font-weight="600">Theme Preference</text>
+            <line x1="440" y1="398" x2="210" y2="565" stroke="#4455aa" stroke-width="1" marker-end="url(#arrowRight)"/>
+            <text x="260" y="510" fill="#9999cc" font-size="9" font-weight="600">Rendered Pages, Cart UI,</text>
+            <text x="260" y="521" fill="#9999cc" font-size="9" font-weight="600">Product Cards</text>
+
+            <!-- 8. Flask API Server (left) -->
+            <rect x="30" y="310" width="195" height="50" rx="8" fill="url(#entityGrad)" stroke="#4455aa" stroke-width="1"/>
+            <text x="50" y="333" fill="#8888dd" font-size="12">⚙️</text>
+            <text x="70" y="334" fill="#c0c0e0" font-size="12" font-weight="700">Flask API Server</text>
+            <text x="70" y="348" fill="#6666aa" font-size="9">(Python / Port 3000)</text>
+            <!-- Arrows -->
+            <line x1="225" y1="340" x2="400" y2="355" stroke="#4455aa" stroke-width="1" marker-end="url(#arrowRight)"/>
+            <text x="250" y="332" fill="#9999cc" font-size="9" font-weight="600">REST API Responses,</text>
+            <text x="250" y="343" fill="#9999cc" font-size="9" font-weight="600">Static Files (HTML/CSS/JS)</text>
+            <line x1="400" y1="365" x2="225" y2="350" stroke="#4455aa" stroke-width="1" marker-end="url(#arrowRight)"/>
+            <text x="250" y="372" fill="#9999cc" font-size="9" font-weight="600">HTTP Requests (GET/POST/</text>
+            <text x="250" y="383" fill="#9999cc" font-size="9" font-weight="600">PUT/DELETE)</text>
+
+            <!-- 9. Newsletter Subscriber (left-lower) -->
+            <rect x="20" y="450" width="195" height="50" rx="8" fill="url(#entityGrad)" stroke="#4455aa" stroke-width="1"/>
+            <text x="40" y="473" fill="#8888dd" font-size="12">📧</text>
+            <text x="60" y="474" fill="#c0c0e0" font-size="12" font-weight="700">Newsletter</text>
+            <text x="60" y="488" fill="#6666aa" font-size="9">Subscriber</text>
+            <!-- Arrows -->
+            <line x1="215" y1="470" x2="420" y2="398" stroke="#4455aa" stroke-width="1" marker-end="url(#arrowRight)"/>
+            <text x="240" y="430" fill="#9999cc" font-size="9" font-weight="600">Email Address</text>
+            <line x1="410" y1="398" x2="200" y2="480" stroke="#4455aa" stroke-width="1" marker-end="url(#arrowRight)"/>
+            <text x="240" y="450" fill="#9999cc" font-size="9" font-weight="600">VIP Confirmation,</text>
+            <text x="240" y="461" fill="#9999cc" font-size="9" font-weight="600">10% Off Code</text>
+
+            <!-- 10. Contact Form Visitor (top-center) -->
+            <rect x="430" y="155" width="195" height="50" rx="8" fill="url(#entityGrad)" stroke="#4455aa" stroke-width="1"/>
+            <text x="450" y="178" fill="#8888dd" font-size="12">✉️</text>
+            <text x="470" y="179" fill="#c0c0e0" font-size="12" font-weight="700">Contact Form</text>
+            <text x="470" y="193" fill="#6666aa" font-size="9">Visitor</text>
+            <!-- Arrows -->
+            <line x1="530" y1="205" x2="545" y2="330" stroke="#4455aa" stroke-width="1" marker-end="url(#arrowRight)"/>
+            <text x="480" y="260" fill="#9999cc" font-size="9" font-weight="600">Name, Email,</text>
+            <text x="480" y="271" fill="#9999cc" font-size="9" font-weight="600">Message</text>
+            <line x1="555" y1="330" x2="560" y2="205" stroke="#4455aa" stroke-width="1" marker-end="url(#arrowRight)"/>
+            <text x="565" y="260" fill="#9999cc" font-size="9" font-weight="600">Confirmation</text>
+            <text x="565" y="271" fill="#9999cc" font-size="9" font-weight="600">Alert</text>
+
+            <!-- 11. Social Media (far bottom-right) -->
+            <rect x="210" y="700" width="170" height="50" rx="8" fill="url(#entityGrad)" stroke="#4455aa" stroke-width="1"/>
+            <text x="230" y="723" fill="#8888dd" font-size="12">📱</text>
+            <text x="250" y="724" fill="#c0c0e0" font-size="12" font-weight="700">Social Media</text>
+            <text x="250" y="738" fill="#6666aa" font-size="9">FB, IG, YT, TikTok</text>
+            <!-- Arrows -->
+            <line x1="350" y1="700" x2="510" y2="398" stroke="#4455aa" stroke-width="1" marker-end="url(#arrowRight)"/>
+            <text x="360" y="560" fill="#9999cc" font-size="9" font-weight="600">External Links</text>
+            <text x="360" y="571" fill="#9999cc" font-size="9" font-weight="600">(Outbound)</text>
+
+            <!-- 12. Product Brands (far bottom-right) -->
+            <rect x="660" y="700" width="170" height="50" rx="8" fill="url(#entityGrad)" stroke="#4455aa" stroke-width="1"/>
+            <text x="680" y="723" fill="#8888dd" font-size="12">🏭</text>
+            <text x="700" y="724" fill="#c0c0e0" font-size="12" font-weight="700">Product Brands</text>
+            <text x="700" y="738" fill="#6666aa" font-size="9">Fender, Gibson, Roland…</text>
+            <!-- Arrows -->
+            <line x1="700" y1="700" x2="580" y2="398" stroke="#4455aa" stroke-width="1" marker-end="url(#arrowRight)"/>
+            <text x="610" y="560" fill="#9999cc" font-size="9" font-weight="600">Product Catalog</text>
+            <text x="610" y="571" fill="#9999cc" font-size="9" font-weight="600">(18 items, 12 brands)</text>
+
+        </svg>
+    </div>
+
+    <!-- ═══ DATA STORES ═══ -->
+    <div class="tables-section" id="dataStores">
+        <h3>📂 Data Store Reference</h3>
+        <table class="ref-table">
+            <thead>
+                <tr><th>Store</th><th>Name</th><th>Contents</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>D1</td><td>Users</td><td>ID, email, first name, last name, SHA-256 hashed password (salted), created timestamp</td></tr>
+                <tr><td>D2</td><td>Carts</td><td>User email (key), product ID, product name, price, image path, quantity</td></tr>
+                <tr><td>D3</td><td>Orders</td><td>Order ID (GG-XXXXXXXX), user email, items array, shipping info, total, status, timestamp</td></tr>
+                <tr><td>D4</td><td>Products (In-Memory)</td><td>ID, name, brand, category, price, original price, rating, reviews, badge, image, description (18 items)</td></tr>
+                <tr><td>D5</td><td>localStorage</td><td>Cart state (gg-cart), JWT token (gg-token), user profile (gg-user), theme preference (gg-theme)</td></tr>
+            </tbody>
+        </table>
+
+        <h3>🔗 External Entity Reference</h3>
+        <table class="ref-table">
+            <thead>
+                <tr><th>Entity</th><th>Description</th><th>Data Flows</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>👤 Customer</td><td>Registered user with account — can login, manage cart, place orders, view order history</td><td>IN: Credentials, registration data, search queries, cart actions, checkout data<br>OUT: JWT token, product catalog, order confirmation, profile</td></tr>
+                <tr><td>🛒 Guest Shopper</td><td>Unauthenticated visitor — can browse products, add to localStorage cart</td><td>IN: Browse actions, search queries<br>OUT: Product pages, deal listings, category catalog</td></tr>
+                <tr><td>💳 Square Payment Gateway</td><td>Third-party payment processor (Sandbox mode) for secure card payment authorization</td><td>IN: Payment auth request (source_id, amount, currency)<br>OUT: Payment approval/decline, order ID</td></tr>
+                <tr><td>🔒 Square Web Payments SDK</td><td>Client-side JavaScript SDK for PCI-compliant card tokenization</td><td>IN: Card form UI render request<br>OUT: Tokenized card nonce (source_id)</td></tr>
+                <tr><td>📦 Phosphor Icons CDN</td><td>jsdelivr CDN serving Phosphor icon CSS and font assets</td><td>IN: HTTP request for icon stylesheet<br>OUT: CSS + font files</td></tr>
+                <tr><td>🗄️ JSON Data Store</td><td>File-based persistence (data.json) storing users, carts, and orders</td><td>IN: Read requests on server start and API calls<br>OUT: Write operations on registration, cart changes, checkout</td></tr>
+                <tr><td>🌐 Web Browser</td><td>Client-side localStorage for offline cart, auth tokens, and theme preference</td><td>IN: Cart state, JWT token, user profile, theme<br>OUT: Persisted state across sessions</td></tr>
+                <tr><td>⚙️ Flask API Server</td><td>Python Flask backend serving REST API endpoints and static files on port 3000</td><td>IN: HTTP requests (GET/POST/PUT/DELETE)<br>OUT: JSON responses, HTML/CSS/JS static files</td></tr>
+                <tr><td>📧 Newsletter Subscriber</td><td>User submitting email for VIP club membership and promotional offers</td><td>IN: Email address<br>OUT: VIP confirmation, 10% discount code</td></tr>
+                <tr><td>✉️ Contact Form Visitor</td><td>User submitting a message through the contact form</td><td>IN: Name, email, message text<br>OUT: Submission confirmation alert</td></tr>
+                <tr><td>📱 Social Media</td><td>External social platforms linked from the footer (Facebook, Instagram, YouTube, TikTok)</td><td>OUT: Outbound navigation links</td></tr>
+                <tr><td>🏭 Product Brands</td><td>18 products sourced from 12 brands (Fender, Gibson, Roland, Yamaha, Taylor, Pearl, Shure, Audio-Technica, Boss, Pioneer DJ, Korg, Focusrite, Chauvet DJ, ADJ)</td><td>IN: Product catalog data (hardcoded)</td></tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<button class="print-btn" onclick="window.print()">🖨️ Print All</button>
+
+<!-- Tab switching -->
+<script>
+    const tabs = document.querySelectorAll('.tab');
+    const diagram = document.querySelector('.diagram-container');
+    const tables = document.querySelector('.tables-section');
+
+    tabs.forEach((tab, i) => {
+        tab.addEventListener('click', () => {
+            tabs.forEach(t => t.classList.remove('active'));
+            tab.classList.add('active');
+            // Simple scroll-to behavior
+            if (i === 0) diagram.scrollIntoView({behavior: 'smooth', block: 'start'});
+            else if (i === 1) document.getElementById('dataStores').scrollIntoView({behavior: 'smooth', block: 'start'});
+            else tables.scrollIntoView({behavior: 'smooth', block: 'start'});
+        });
+    });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="GG's Music Emporium — Your premier destination for guitars, drums, keyboards, pro audio, and everything music. Shop top brands at unbeatable prices.">
+    <title>GG's Music Emporium — The Music Megastore</title>
+    <link rel="icon" type="image/png" href="images/gg_logo.png">
+    <link rel="apple-touch-icon" href="images/gg_logo.png">
+    <link rel="stylesheet" href="gg-styles.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/phosphor-icons@1.4.2/src/css/phosphor.min.css">
+    <!-- Square Web Payments SDK (Sandbox) -->
+    <script src="https://sandbox.web.squarecdn.com/v1/square.js"></script>
+</head>
+<body>
+
+<!-- ═══════════════ LOADING SCREEN ═══════════════ -->
+<div id="loading-screen">
+    <div class="loader-eq"><span></span><span></span><span></span><span></span><span></span></div>
+    <img src="images/gg_logo.png" alt="GG's Emporium" class="loading-logo">
+    <div class="tagline">Your Sound. Your Stage. Your Store.</div>
+    <div class="loader-bar"><div class="loader-bar-fill"></div></div>
+</div>
+
+<!-- ═══════════════ PROMO BAR ═══════════════ -->
+<div class="promo-bar" id="promoBar">
+    <span class="promo-item" id="promo0">🎸 Free Shipping on Orders Over $49 — Shop Now!</span>
+    <span class="promo-item hidden" id="promo1">💰 Flexible Payment Plans — Up to 24 Months, 0% APR</span>
+    <span class="promo-item hidden" id="promo2">🔥 Price Match Guarantee — We'll Beat Any Competitor!</span>
+</div>
+
+<!-- ═══════════════ MAIN NAVIGATION ═══════════════ -->
+<nav class="main-nav" id="mainNav">
+    <a href="#" class="nav-logo">
+        <img src="images/gg_logo.png" alt="GG's Emporium" class="nav-logo-img">
+    </a>
+    <div class="nav-search">
+        <i class="ph-bold ph-magnifying-glass search-icon"></i>
+        <input type="text" id="searchInput" placeholder="Search guitars, amps, drums, keyboards..." autocomplete="off">
+    </div>
+    <div class="nav-actions">
+        <button class="nav-btn" onclick="callStore()" title="Call Us"><i class="ph-bold ph-phone"></i> <span class="hide-mobile">(800) 555-MUSIC</span></button>
+        <button class="nav-btn" id="accountBtn" onclick="showAuthModal()" title="Account"><i class="ph-bold ph-user"></i> <span class="hide-mobile" id="accountLabel">Sign In</span></button>
+        <button class="nav-btn theme-toggle" onclick="toggleTheme()" title="Toggle Theme" id="themeBtn"><i class="ph-bold ph-moon"></i></button>
+        <button class="nav-btn" onclick="toggleCart()" title="Shopping Cart" id="cartBtn">
+            <i class="ph-bold ph-shopping-cart"></i>
+            <span class="badge" id="cartCount">0</span>
+        </button>
+    </div>
+</nav>
+
+<!-- ═══════════════ CATEGORY BAR ═══════════════ -->
+<div class="category-bar" id="categoryBar">
+    <a href="#featured" class="cat-link active" data-category="Guitars"><span class="cat-icon">🎸</span> Guitars</a>
+    <a href="#featured" class="cat-link" data-category="Bass"><span class="cat-icon">🎸</span> Bass</a>
+    <a href="#featured" class="cat-link" data-category="Drums"><span class="cat-icon">🥁</span> Drums</a>
+    <a href="#featured" class="cat-link" data-category="Keyboards"><span class="cat-icon">🎹</span> Keyboards</a>
+    <a href="#featured" class="cat-link" data-category="Pro Audio"><span class="cat-icon">🎤</span> Pro Audio</a>
+    <a href="#featured" class="cat-link" data-category="DJ Equipment"><span class="cat-icon">🎧</span> DJ Equipment</a>
+    <a href="#featured" class="cat-link" data-category="Lighting"><span class="cat-icon">💡</span> Lighting</a>
+    <a href="#featured" class="cat-link" data-category="Accessories"><span class="cat-icon">🎒</span> Accessories</a>
+</div>
+
+<!-- ═══════════════ LIVE TICKER ═══════════════ -->
+<div class="live-ticker">
+    <div class="ticker-label"><span class="ticker-dot"></span> Selling right now</div>
+    <div class="ticker-track" id="tickerTrack"></div>
+</div>
+
+<!-- ═══════════════ HERO CAROUSEL ═══════════════ -->
+<section class="hero" id="hero">
+    <div class="hero-slide active" id="slide0">
+        <div class="hero-overlay"></div>
+        <div class="hero-bg" style="background-image:url('images/hero_guitars_1773348603285.png')"></div>
+        <div class="hero-content">
+            <span class="hero-badge new">New Arrivals</span>
+            <h1 class="hero-title">Unleash Your Sound with Premium Guitars</h1>
+            <p class="hero-desc">From classic Strats to modern shredders — find your perfect tone at GG's. Top brands, unbeatable prices.</p>
+            <button class="hero-cta" onclick="filterByCategory('Guitars')">Shop Guitars <i class="ph-bold ph-arrow-right"></i></button>
+        </div>
+    </div>
+    <div class="hero-slide" id="slide1">
+        <div class="hero-overlay"></div>
+        <div class="hero-bg" style="background-image:url('images/hero_drums_1773348618514.png')"></div>
+        <div class="hero-content">
+            <span class="hero-badge deal">🔥 March Deals</span>
+            <h1 class="hero-title">Drum Kits Up to 30% Off This Month</h1>
+            <p class="hero-desc">Acoustic, electronic, cymbals, and more. Set up your dream kit for less.</p>
+            <button class="hero-cta" onclick="filterByCategory('Drums')">View Drums <i class="ph-bold ph-arrow-right"></i></button>
+        </div>
+    </div>
+    <div class="hero-slide" id="slide2">
+        <div class="hero-overlay"></div>
+        <div class="hero-bg" style="background-image:url('images/hero_keyboards_1773348632576.png')"></div>
+        <div class="hero-content">
+            <span class="hero-badge pick">⭐ Staff Pick</span>
+            <h1 class="hero-title">Keys, Synths &amp; Digital Pianos</h1>
+            <p class="hero-desc">From stage to studio — explore the latest in keyboard technology. MIDI controllers, weighted keys, and more.</p>
+            <button class="hero-cta" onclick="filterByCategory('Keyboards')">Shop Keyboards <i class="ph-bold ph-arrow-right"></i></button>
+        </div>
+    </div>
+    <div class="hero-dots">
+        <button class="hero-dot active" onclick="goToSlide(0)"></button>
+        <button class="hero-dot" onclick="goToSlide(1)"></button>
+        <button class="hero-dot" onclick="goToSlide(2)"></button>
+    </div>
+</section>
+
+<!-- ═══════════════ STAFF PICK OF THE DAY ═══════════════ -->
+<section class="section fade-in" id="staffPick">
+    <div class="section-header">
+        <h2 class="section-title">⭐ Staff Pick <span class="accent">of the Day</span></h2>
+        <span style="color:var(--text-muted);font-size:0.85rem" id="staffPickDate"></span>
+    </div>
+    <div class="staff-pick">
+        <div class="pick-img">
+            <img src="images/product_les_paul_1773348666156.png" alt="Gibson Les Paul Standard">
+        </div>
+        <div>
+            <span class="pick-badge">⭐ Staff Pick</span>
+            <h3 class="pick-title">Gibson Les Paul Standard '60s</h3>
+            <p class="pick-brand">Gibson • Electric Guitar</p>
+            <blockquote class="pick-quote">
+                "This Les Paul is the real deal — warm, fat humbuckers with that signature sustain. Whether you're playing blues, rock, or jazz, this guitar delivers every time. The '60s slim taper neck profile makes it incredibly comfortable for long sessions."
+                <br><br>— <strong>Marcus, Lead Guitar Specialist</strong>
+            </blockquote>
+            <div class="pick-price">$2,499.00</div>
+            <button class="hero-cta" onclick="addToCart('Gibson Les Paul Standard 60s', 2499, 'images/product_les_paul_1773348666156.png', 2)">
+                <i class="ph-bold ph-shopping-cart"></i> Add to Cart
+            </button>
+        </div>
+    </div>
+</section>
+
+<!-- ═══════════════ FEATURED PRODUCTS ═══════════════ -->
+<section class="section fade-in" id="featured">
+    <div class="section-header">
+        <h2 class="section-title">Featured <span class="accent">Products</span></h2>
+        <a href="#" class="section-link">View All <i class="ph-bold ph-arrow-right"></i></a>
+    </div>
+    <div class="product-grid" id="productGrid"></div>
+</section>
+
+<!-- ═══════════════ SHOP BY CATEGORY ═══════════════ -->
+<section class="section fade-in" id="categories">
+    <div class="section-header">
+        <h2 class="section-title">Shop by <span class="accent">Department</span></h2>
+    </div>
+    <div class="category-grid" id="categoryGrid"></div>
+</section>
+
+<!-- ═══════════════ HOT DEALS ═══════════════ -->
+<section class="section fade-in" id="deals">
+    <div class="section-header">
+        <h2 class="section-title">🔥 Hot <span class="accent">Deals</span></h2>
+        <a href="#" class="section-link">All Deals <i class="ph-bold ph-arrow-right"></i></a>
+    </div>
+    <div class="deals-banner">
+        <div>
+            <div class="deals-title"><span class="fire">🔥</span> March Madness Sale — Ends Soon!</div>
+        </div>
+        <div class="countdown" id="countdown">
+            <div class="countdown-unit"><span class="num" id="cdDays">00</span><span class="lbl">Days</span></div>
+            <div class="countdown-unit"><span class="num" id="cdHours">00</span><span class="lbl">Hours</span></div>
+            <div class="countdown-unit"><span class="num" id="cdMins">00</span><span class="lbl">Min</span></div>
+            <div class="countdown-unit"><span class="num" id="cdSecs">00</span><span class="lbl">Sec</span></div>
+        </div>
+    </div>
+    <div class="product-grid" id="dealsGrid"></div>
+</section>
+
+<!-- ═══════════════ BRAND SHOWCASE ═══════════════ -->
+<section class="section fade-in">
+    <div class="section-header">
+        <h2 class="section-title">Top <span class="accent">Brands</span></h2>
+    </div>
+    <div class="brand-row">
+        <span class="brand-logo">Fender</span>
+        <span class="brand-logo">Gibson</span>
+        <span class="brand-logo">Roland</span>
+        <span class="brand-logo">Yamaha</span>
+        <span class="brand-logo">Taylor</span>
+        <span class="brand-logo">Pearl</span>
+        <span class="brand-logo">Shure</span>
+        <span class="brand-logo">Audio-Technica</span>
+        <span class="brand-logo">Pioneer DJ</span>
+        <span class="brand-logo">Korg</span>
+        <span class="brand-logo">Martin</span>
+        <span class="brand-logo">Mesa Boogie</span>
+    </div>
+</section>
+
+<!-- ═══════════════ VALUE PROPS ═══════════════ -->
+<section class="section fade-in">
+    <div class="value-props">
+        <div class="value-prop">
+            <span class="prop-icon">🎓</span>
+            <div class="prop-title">Expert Advice from Real Musicians</div>
+            <div class="prop-desc">Our team plays the gear we sell. Get real answers from people who know.</div>
+        </div>
+        <div class="value-prop">
+            <span class="prop-icon">🔄</span>
+            <div class="prop-title">45-Day No-Hassle Returns</div>
+            <div class="prop-desc">Not happy? Send it back. No restocking fees, no questions asked.</div>
+        </div>
+        <div class="value-prop">
+            <span class="prop-icon">🚚</span>
+            <div class="prop-title">Free Shipping Over $49</div>
+            <div class="prop-desc">Fast, free shipping on most orders. Get your gear delivered to your door.</div>
+        </div>
+    </div>
+</section>
+
+<!-- ═══════════════ NEWSLETTER ═══════════════ -->
+<section class="section fade-in">
+    <div class="newsletter">
+        <h2 class="nl-title">🎶 Join the GG's VIP Club</h2>
+        <p class="nl-desc">Get 10% off your first order + exclusive deals, new arrivals, and staff picks delivered to your inbox.</p>
+        <form class="nl-form" onsubmit="event.preventDefault(); subscribeNewsletter();">
+            <input type="email" placeholder="Enter your email address" id="nlEmail" required>
+            <button type="submit">Get 10% Off</button>
+        </form>
+    </div>
+</section>
+
+<!-- ═══════════════ ABOUT US ═══════════════ -->
+<section class="section fade-in" id="about">
+    <div class="section-header"><h2 class="section-title">About <span class="accent">GG's</span></h2></div>
+    <div class="staff-pick" style="grid-template-columns:1fr 1fr">
+        <div>
+            <span class="pick-badge">🎸 Our Story</span>
+            <h3 class="pick-title">Music Runs in Our Blood</h3>
+            <p style="color:var(--text-secondary);line-height:1.8;margin-bottom:16px">Founded in 2020 by a group of passionate musicians, GG's Music Emporium started as a small guitar shop and has grown into a full-service music megastore. We believe every musician deserves access to quality instruments at fair prices, backed by expert advice from people who actually play.</p>
+            <p style="color:var(--text-secondary);line-height:1.8">Our team includes gigging musicians, studio engineers, and gear nerds who live and breathe music. Whether you're picking up your first guitar or upgrading your touring rig, we're here to help you find your sound.</p>
+        </div>
+        <div style="text-align:center">
+            <div style="font-size:3rem;margin-bottom:16px">🎵</div>
+            <div class="value-props" style="grid-template-columns:1fr 1fr;gap:12px">
+                <div class="value-prop" style="padding:20px"><div style="font-size:2rem;font-weight:800;color:var(--accent-gold)">16+</div><div class="prop-desc">Premium Brands</div></div>
+                <div class="value-prop" style="padding:20px"><div style="font-size:2rem;font-weight:800;color:var(--accent-gold)">5K+</div><div class="prop-desc">Happy Customers</div></div>
+                <div class="value-prop" style="padding:20px"><div style="font-size:2rem;font-weight:800;color:var(--accent-gold)">6</div><div class="prop-desc">Years in Business</div></div>
+                <div class="value-prop" style="padding:20px"><div style="font-size:2rem;font-weight:800;color:var(--accent-gold)">24/7</div><div class="prop-desc">Online Support</div></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ═══════════════ CONTACT ═══════════════ -->
+<section class="section fade-in" id="contact">
+    <div class="section-header"><h2 class="section-title">Contact <span class="accent">Us</span></h2></div>
+    <div class="staff-pick" style="grid-template-columns:1fr 1fr">
+        <div>
+            <h3 class="pick-title" style="font-size:1.2rem;margin-bottom:16px">Get in Touch</h3>
+            <p style="color:var(--text-secondary);margin-bottom:12px"><strong>📞 Phone:</strong> (800) 555-MUSIC</p>
+            <p style="color:var(--text-secondary);margin-bottom:12px"><strong>📧 Email:</strong> support@ggsmusic.com</p>
+            <p style="color:var(--text-secondary);margin-bottom:12px"><strong>📍 Address:</strong> 1234 Music Lane, Los Angeles, CA 90001</p>
+            <p style="color:var(--text-secondary);margin-bottom:12px"><strong>🕐 Hours:</strong> Mon-Sat 9AM-9PM | Sun 10AM-7PM</p>
+        </div>
+        <div>
+            <h3 class="pick-title" style="font-size:1.2rem;margin-bottom:16px">Send a Message</h3>
+            <form onsubmit="event.preventDefault();alert('Message sent! We will get back to you soon.')">
+                <input type="text" placeholder="Your Name" required style="width:100%;padding:10px 16px;border-radius:var(--radius-sm);border:1px solid var(--border-color);background:var(--bg-surface);color:var(--text-primary);font-size:0.85rem;margin-bottom:10px;outline:none;font-family:var(--font-body)">
+                <input type="email" placeholder="Your Email" required style="width:100%;padding:10px 16px;border-radius:var(--radius-sm);border:1px solid var(--border-color);background:var(--bg-surface);color:var(--text-primary);font-size:0.85rem;margin-bottom:10px;outline:none;font-family:var(--font-body)">
+                <textarea placeholder="Your Message" rows="4" required style="width:100%;padding:10px 16px;border-radius:var(--radius-sm);border:1px solid var(--border-color);background:var(--bg-surface);color:var(--text-primary);font-size:0.85rem;margin-bottom:10px;outline:none;resize:vertical;font-family:var(--font-body)"></textarea>
+                <button type="submit" class="hero-cta" style="width:100%">Send Message</button>
+            </form>
+        </div>
+    </div>
+</section>
+
+<!-- ═══════════════ FOOTER ═══════════════ -->
+<footer class="site-footer">
+    <div class="footer-grid">
+        <div class="footer-col footer-brand">
+            <div class="footer-logo"><img src="images/gg_logo.png" alt="GG's Emporium" class="footer-logo-img"></div>
+            <p><strong style="color:var(--accent-gold)">GG's</strong> = <strong>Groovy Guitars</strong> 🎸</p>
+            <p>Your premier destination for guitars, drums, keyboards, pro audio, and everything music since 2020. Locally owned, musician-operated.</p>
+            <div class="footer-social">
+                <a href="#" title="Facebook"><i class="ph-bold ph-facebook-logo"></i></a>
+                <a href="#" title="Instagram"><i class="ph-bold ph-instagram-logo"></i></a>
+                <a href="#" title="YouTube"><i class="ph-bold ph-youtube-logo"></i></a>
+                <a href="#" title="TikTok"><i class="ph-bold ph-tiktok-logo"></i></a>
+            </div>
+        </div>
+        <div class="footer-col">
+            <h4>Shop</h4>
+            <a href="#">Guitars &amp; Amps</a><a href="#">Bass</a><a href="#">Drums &amp; Percussion</a>
+            <a href="#">Keyboards &amp; Pianos</a><a href="#">Pro Audio &amp; Recording</a>
+            <a href="#">DJ Equipment</a><a href="#">Accessories</a>
+        </div>
+        <div class="footer-col">
+            <h4>Customer Service</h4>
+            <a href="#contact">Contact Us</a><a href="#">Shipping Info</a><a href="#">Returns &amp; Exchanges</a>
+            <a href="#">Order Tracking</a><a href="#">FAQ</a><a href="#">Gift Cards</a>
+        </div>
+        <div class="footer-col">
+            <h4>About GG's</h4>
+            <a href="#about">Our Story</a><a href="#">Careers</a><a href="#">Store Locations</a>
+            <a href="#">Blog</a><a href="#">Affiliate Program</a><a href="#">Privacy Policy</a>
+            <a href="admin.html" style="color:var(--text-muted)">Staff Portal</a>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <span>&copy; 2026 GG's Music Emporium. All rights reserved.</span>
+        <div class="payment-icons">
+            <span>VISA</span><span>MC</span><span>AMEX</span><span>PayPal</span><span>Affirm</span>
+        </div>
+    </div>
+</footer>
+
+<!-- ═══════════════ CART DRAWER ═══════════════ -->
+<div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+<div class="cart-drawer" id="cartDrawer">
+    <div class="cart-header">
+        <h3><i class="ph-bold ph-shopping-cart"></i> Your Cart</h3>
+        <button class="cart-close" onclick="toggleCart()">&times;</button>
+    </div>
+    <div class="cart-items" id="cartItems">
+        <div class="cart-empty"><span class="empty-icon">🛒</span>Your cart is empty<br><small style="color:var(--text-muted)">Add some gear to get started!</small></div>
+    </div>
+    <div class="cart-footer">
+        <div class="cart-total"><span>Subtotal</span><span id="cartTotal">$0.00</span></div>
+        <button class="checkout-btn" onclick="openCheckout()">Proceed to Checkout</button>
+    </div>
+</div>
+
+<!-- ═══════════════ PRODUCT MODAL ═══════════════ -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+    <div class="modal" id="productModal" onclick="event.stopPropagation()">
+        <div>
+            <div class="modal-img"><img id="modalImg" src="" alt="Product" onerror="this.onerror=null;this.src='images/gg_logo.png';this.style.objectFit='contain';this.style.padding='32px';"></div>
+        </div>
+        <div class="modal-body">
+            <p class="modal-brand" id="modalBrand"></p>
+            <h2 class="modal-title" id="modalTitle"></h2>
+            <div class="modal-rating" id="modalRating"></div>
+            <div class="modal-price" id="modalPrice"></div>
+            <p class="modal-desc" id="modalDesc"></p>
+            <button class="modal-add-btn" id="modalAddBtn"><i class="ph-bold ph-shopping-cart"></i> Add to Cart</button>
+        </div>
+    </div>
+</div>
+
+<!-- ═══════════════ AUTH MODAL ═══════════════ -->
+<div class="modal-overlay" id="authOverlay" onclick="closeAuthModal(event)">
+    <div class="modal" style="grid-template-columns:1fr;max-width:420px" onclick="event.stopPropagation()">
+        <div class="modal-body" style="padding:32px">
+            <h2 class="modal-title" style="text-align:center;margin-bottom:4px" id="authTitle">Sign In</h2>
+            <p style="text-align:center;color:var(--text-muted);font-size:0.85rem;margin-bottom:24px" id="authSubtitle">Access your cart, orders, and account</p>
+            <div id="authError" style="display:none;background:rgba(255,45,117,0.1);border:1px solid var(--accent-pink);color:var(--accent-pink);padding:8px 12px;border-radius:var(--radius-sm);font-size:0.8rem;margin-bottom:16px"></div>
+            <form id="authForm" onsubmit="event.preventDefault();handleAuth()">
+                <div id="authNameFields" style="display:none;gap:8px;margin-bottom:10px">
+                    <input type="text" id="authFirstName" placeholder="First Name" style="flex:1;width:48%;padding:10px 16px;border-radius:var(--radius-sm);border:1px solid var(--border-color);background:var(--bg-surface);color:var(--text-primary);font-size:0.85rem;outline:none;font-family:var(--font-body);margin-right:4%">
+                    <input type="text" id="authLastName" placeholder="Last Name" style="flex:1;width:48%;padding:10px 16px;border-radius:var(--radius-sm);border:1px solid var(--border-color);background:var(--bg-surface);color:var(--text-primary);font-size:0.85rem;outline:none;font-family:var(--font-body)">
+                </div>
+                <input type="email" id="authEmail" placeholder="Email Address" required style="width:100%;padding:10px 16px;border-radius:var(--radius-sm);border:1px solid var(--border-color);background:var(--bg-surface);color:var(--text-primary);font-size:0.85rem;margin-bottom:10px;outline:none;font-family:var(--font-body)">
+                <input type="password" id="authPassword" placeholder="Password" required style="width:100%;padding:10px 16px;border-radius:var(--radius-sm);border:1px solid var(--border-color);background:var(--bg-surface);color:var(--text-primary);font-size:0.85rem;margin-bottom:16px;outline:none;font-family:var(--font-body)">
+                <button type="submit" class="checkout-btn" id="authSubmitBtn">Sign In</button>
+            </form>
+            <p style="text-align:center;margin-top:16px;font-size:0.8rem;color:var(--text-muted)">Don't have an account? <a href="#" onclick="event.preventDefault();toggleAuthMode()" style="color:var(--accent-gold)" id="authToggleLink">Create one</a></p>
+        </div>
+    </div>
+</div>
+
+<!-- ═══════════════ CHECKOUT MODAL ═══════════════ -->
+<div class="modal-overlay" id="checkoutOverlay" onclick="closeCheckout(event)">
+    <div class="modal" style="grid-template-columns:1fr;max-width:550px;max-height:90vh;overflow-y:auto" onclick="event.stopPropagation()">
+        <div class="modal-body" style="padding:32px">
+            <h2 class="modal-title" style="margin-bottom:4px">🛒 Checkout</h2>
+            <p style="color:var(--text-muted);font-size:0.85rem;margin-bottom:24px">Complete your order</p>
+            <div id="checkoutError" style="display:none;background:rgba(255,45,117,0.1);border:1px solid var(--accent-pink);color:var(--accent-pink);padding:8px 12px;border-radius:var(--radius-sm);font-size:0.8rem;margin-bottom:16px"></div>
+            <div id="orderSummary" style="background:var(--bg-surface);padding:16px;border-radius:var(--radius-sm);margin-bottom:20px"></div>
+            <h3 style="font-size:0.95rem;margin-bottom:12px">Shipping Information</h3>
+            <form id="checkoutForm" onsubmit="event.preventDefault();placeOrder()">
+                <div style="display:flex;gap:8px;margin-bottom:10px">
+                    <input type="text" id="shipFirst" placeholder="First Name" required style="flex:1;padding:10px 16px;border-radius:var(--radius-sm);border:1px solid var(--border-color);background:var(--bg-surface);color:var(--text-primary);font-size:0.85rem;outline:none;font-family:var(--font-body)">
+                    <input type="text" id="shipLast" placeholder="Last Name" required style="flex:1;padding:10px 16px;border-radius:var(--radius-sm);border:1px solid var(--border-color);background:var(--bg-surface);color:var(--text-primary);font-size:0.85rem;outline:none;font-family:var(--font-body)">
+                </div>
+                <input type="text" id="shipAddress" placeholder="Street Address" required style="width:100%;padding:10px 16px;border-radius:var(--radius-sm);border:1px solid var(--border-color);background:var(--bg-surface);color:var(--text-primary);font-size:0.85rem;margin-bottom:10px;outline:none;font-family:var(--font-body)">
+                <div style="display:flex;gap:8px;margin-bottom:10px">
+                    <input type="text" id="shipCity" placeholder="City" required style="flex:2;padding:10px 16px;border-radius:var(--radius-sm);border:1px solid var(--border-color);background:var(--bg-surface);color:var(--text-primary);font-size:0.85rem;outline:none;font-family:var(--font-body)">
+                    <input type="text" id="shipState" placeholder="State" required style="flex:1;padding:10px 16px;border-radius:var(--radius-sm);border:1px solid var(--border-color);background:var(--bg-surface);color:var(--text-primary);font-size:0.85rem;outline:none;font-family:var(--font-body)">
+                    <input type="text" id="shipZip" placeholder="ZIP" required style="flex:1;padding:10px 16px;border-radius:var(--radius-sm);border:1px solid var(--border-color);background:var(--bg-surface);color:var(--text-primary);font-size:0.85rem;outline:none;font-family:var(--font-body)">
+                </div>
+                <input type="tel" id="shipPhone" placeholder="Phone (optional)" style="width:100%;padding:10px 16px;border-radius:var(--radius-sm);border:1px solid var(--border-color);background:var(--bg-surface);color:var(--text-primary);font-size:0.85rem;margin-bottom:16px;outline:none;font-family:var(--font-body)">
+                <!-- Square Card Payment -->
+                <h3 style="font-size:0.95rem;margin-bottom:12px">💳 Payment Method</h3>
+                <div id="sq-card-container" style="min-height:50px;padding:14px;border:1px solid var(--border-color);border-radius:var(--radius-sm);background:var(--bg-surface);margin-bottom:8px">
+                    <div id="sq-card-placeholder" style="display:flex;align-items:center;gap:10px;color:var(--text-muted);font-size:0.82rem">
+                        <i class="ph-bold ph-credit-card" style="font-size:18px"></i>
+                        <span>Loading Square payment form…</span>
+                    </div>
+                </div>
+                <div id="sq-card-errors" style="color:var(--accent-pink);font-size:0.78rem;margin-bottom:12px;display:none"></div>
+                <div style="display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap">
+                    <div style="display:flex;align-items:center;gap:4px;font-size:0.65rem;font-weight:700;color:var(--text-muted);background:var(--bg-surface);padding:4px 10px;border-radius:6px"><i class="ph-bold ph-lock" style="font-size:12px;color:var(--accent-green)"></i>256-bit SSL</div>
+                    <div style="display:flex;align-items:center;gap:4px;font-size:0.65rem;font-weight:700;color:var(--text-muted);background:var(--bg-surface);padding:4px 10px;border-radius:6px"><i class="ph-bold ph-shield-check" style="font-size:12px;color:var(--accent-green)"></i>PCI DSS</div>
+                    <div style="display:flex;align-items:center;gap:4px;font-size:0.65rem;font-weight:700;color:var(--text-muted);background:var(--bg-surface);padding:4px 10px;border-radius:6px">Powered by Square</div>
+                </div>
+                <button type="submit" class="checkout-btn" id="sq-pay-btn">🔒 Place Order</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- ═══════════════ ORDER CONFIRMATION MODAL ═══════════════ -->
+<div class="modal-overlay" id="confirmOverlay" onclick="closeConfirmation(event)">
+    <div class="modal" style="grid-template-columns:1fr;max-width:500px" onclick="event.stopPropagation()">
+        <div class="modal-body" style="padding:40px;text-align:center">
+            <div style="font-size:4rem;margin-bottom:12px">✅</div>
+            <h2 class="modal-title" style="margin-bottom:4px">Order Confirmed!</h2>
+            <p style="color:var(--text-muted);font-size:0.85rem;margin-bottom:20px">Thank you for shopping at GG's Music Emporium</p>
+            <div style="background:var(--bg-surface);padding:20px;border-radius:var(--radius-sm);text-align:left;margin-bottom:20px">
+                <div style="display:flex;justify-content:space-between;margin-bottom:8px"><span style="color:var(--text-muted);font-size:0.85rem">Order ID</span><span style="font-weight:700;color:var(--accent-gold)" id="confirmOrderId"></span></div>
+                <div style="display:flex;justify-content:space-between;margin-bottom:8px"><span style="color:var(--text-muted);font-size:0.85rem">Status</span><span style="color:#4ade80;font-weight:600">Confirmed</span></div>
+                <div style="display:flex;justify-content:space-between;margin-bottom:12px"><span style="color:var(--text-muted);font-size:0.85rem">Total</span><span style="font-weight:800;font-size:1.2rem" id="confirmTotal"></span></div>
+                <div style="border-top:1px solid var(--border-color);padding-top:12px" id="confirmItems"></div>
+                <div style="border-top:1px solid var(--border-color);padding-top:12px;margin-top:12px" id="confirmShipping"></div>
+            </div>
+            <button class="checkout-btn" onclick="closeConfirmation()">Continue Shopping 🎶</button>
+        </div>
+    </div>
+</div>
+
+<!-- ═══════════════ ORDER HISTORY MODAL ═══════════════ -->
+<div class="modal-overlay" id="ordersOverlay" onclick="closeOrders(event)">
+    <div class="modal" style="grid-template-columns:1fr;max-width:600px;max-height:90vh;overflow-y:auto" onclick="event.stopPropagation()">
+        <div class="modal-body" style="padding:32px">
+            <h2 class="modal-title" style="margin-bottom:4px">📦 My Orders</h2>
+            <p style="color:var(--text-muted);font-size:0.85rem;margin-bottom:20px" id="ordersSubtitle"></p>
+            <div id="ordersContent"></div>
+            <button class="checkout-btn" style="margin-top:16px" onclick="closeOrders()">Close</button>
+        </div>
+    </div>
+</div>
+
+<!-- ═══════════════ JAVASCRIPT ═══════════════ -->
+<script src="app.js"></script>
+
+</body>
+</html>
